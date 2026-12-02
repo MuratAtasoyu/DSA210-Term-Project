@@ -79,23 +79,10 @@ The raw data is not stored in this repository because of its size (see *How to R
 - Flag days where the change is far outside this normal range as shocks (gain or loss).
 
 ### Hypothesis Testing
-All tests use a significance level of α = 0.05.
-
-**1. Political decisions and follower loss**
 - **H₀:** On days with a political decision, a politician's follower change is not different from their normal daily change.
 - **H₁:** On days with a political decision, a politician's follower change is lower than their normal daily change.
 
-**2. Type of event**
-- **H₀:** The follower change on "taking sides" events (endorsements, alliance or party changes) is the same as on "visibility" events (candidacy announcements, TV appearances, election nights).
-- **H₁:** The follower change on "taking sides" events is lower than on "visibility" events.
-
-**3. Trends on shock days**
-- **H₀:** A politician's name is equally likely to be trending on shock days and on normal days.
-- **H₁:** A politician's name is more likely to be trending on shock days.
-
-**4. Direction of shocks**
-- **H₀:** A follower shock is equally likely to be a gain or a loss.
-- **H₁:** A follower shock is more likely to be a gain than a loss.
+The test will use a significance level of α = 0.05.
 
 ## Visualization
 - Line plots of follower counts with event days marked on the timeline.
@@ -105,6 +92,9 @@ All tests use a significance level of α = 0.05.
 
 ## Example Analysis
 - Analyze the follower change of Sinan Oğan before and after the 22 May 2023 endorsement.
+- Compare "taking sides" events (endorsements, alliance or party changes) with "visibility" events (candidacy announcements, election nights) to see which type causes stronger reactions.
+- Check whether politicians are trending more often on their shock days than on normal days.
+- Compare how many shocks are gains and how many are losses.
 - Check whether politicians who changed parties or alliances lost followers on the day of the change.
 - Compare the follower changes of candidates after the first round (14 May 2023) and across the run-off period (25 May – 1 June 2023, since daily data for 26–31 May is missing).
 
