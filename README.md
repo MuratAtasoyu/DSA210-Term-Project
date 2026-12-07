@@ -84,6 +84,8 @@ The raw data is not stored in this repository because of its size (see *How to R
 
 The test will use a significance level of α = 0.05.
 
+The event days come from `data/events.csv`, which I prepared from news sources before analyzing the follower numbers. It has 24 events between December 2022 and June 2023: 10 "taking sides" events (decisions such as endorsements, leaving or joining an alliance, withdrawing from the race) and 14 "visibility" events (candidacy announcements, election days, a court decision). Since Sinan Oğan's endorsement is the example that inspired the project, I will report the result both with and without this event.
+
 ## Visualization
 - Line plots of follower counts with event days marked on the timeline.
 - Bar plots of the number of gain and loss shocks per party.
@@ -114,6 +116,8 @@ At the end of this project, I want to answer these questions:
 
 **Project Structure:**
 * `src/01_build_account_stats.py`: Merges the monthly account statistics into one table and reports missing days.
+* `src/02_check_events.py`: Matches each event with the politician's account and checks whether follower data exists on the event day.
+* `data/events.csv`: Political event calendar with dates, event types and source links.
 * `data/raw/`: Original #Seçim2023 files (not included in the repository).
 * `data/processed/`: Cleaned tables created by the scripts (not included in the repository).
 * `notebooks/`: Exploration notebooks.
@@ -124,6 +128,7 @@ At the end of this project, I want to answer these questions:
 2. Download the #Seçim2023 dataset from Harvard Dataverse.
 3. Put the `account_statistics_*.jsons.gz` files into `data/raw/profiles/`.
 4. Run `python src/01_build_account_stats.py`.
+5. Run `python src/02_check_events.py`.
 
 ## References
 Najafi, A., Mugurtay, N., Zouzou, Y., Demirci, E., Demirkiran, S., Karadeniz, H. A., & Varol, O. (2024). First public dataset to study 2023 Turkish general election. *Scientific Reports*, 14, 8794. https://doi.org/10.1038/s41598-024-58006-w

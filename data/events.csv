@@ -1,0 +1,25 @@
+date,politician,screen_name,party,event_type,description,source_url
+2022-12-14,Ekrem İmamoğlu,ekrem_imamoglu,CHP,visibility,Court sentences İmamoğlu to prison with a political ban,https://www.birgun.net/haber/imamoglu-davasinda-karar-hapis-cezasi-verildi-siyasi-yasak-sureci-basladi-413593
+2023-03-03,Meral Akşener,meral_aksener,İYİ,taking_sides,İYİ Party leaves the Table of Six over Kılıçdaroğlu's candidacy,https://yetkinreport.com/2023/03/03/aksener-masadan-kalkti-kilicdaroglu-taslar-yerine-oturuyor/
+2023-03-06,Meral Akşener,meral_aksener,İYİ,taking_sides,Akşener returns to the alliance and accepts Kılıçdaroğlu as joint candidate,https://medyascope.tv/2023/03/06/millet-ittifakinin-adayi-kemal-kilicdaroglu/
+2023-03-06,Kemal Kılıçdaroğlu,kilicdarogluk,CHP,visibility,Announced as the Nation Alliance presidential candidate,https://medyascope.tv/2023/03/06/millet-ittifakinin-adayi-kemal-kilicdaroglu/
+2023-03-06,Ekrem İmamoğlu,ekrem_imamoglu,CHP,visibility,Named as future vice president in the Nation Alliance formula,https://www.birgun.net/haber/adaylik-duyurusunun-ardindan-imamoglu-ve-yavas-tan-ilk-aciklama-423822
+2023-03-06,Mansur Yavaş,mansuryavas06,CHP,visibility,Named as future vice president in the Nation Alliance formula,https://www.birgun.net/haber/adaylik-duyurusunun-ardindan-imamoglu-ve-yavas-tan-ilk-aciklama-423822
+2023-03-10,Recep Tayyip Erdoğan,RTErdogan,AKP,visibility,Signs the decision to hold the elections on 14 May,https://yetkinreport.com/2023/03/10/erdogan-secim-kararini-imzaladi-secimler-14-mayista-olacak/
+2023-03-11,Sinan Oğan,DrSinanOgan,ATA,visibility,Announced as the ATA Alliance presidential candidate,https://haber.sol.org.tr/haber/umit-ozdag-acikladi-ata-ittifakinin-cumhurbaskani-adayi-sinan-ogan-oldu-368436
+2023-03-11,Zekeriya Yapıcıoğlu,,HÜDA PAR,taking_sides,HÜDA PAR announces support for Erdoğan,"https://www.ntv.com.tr/turkiye/huda-pardan-cumhur-ittifakina-katilma-karari,xxBzAeqSmE6HCuVwk9p-Dg"
+2023-03-12,Muharrem İnce,vekilince,Memleket,visibility,Memleket Party members choose İnce as presidential candidate,https://medyascope.tv/2023/03/12/memleket-partisinin-cumhurbaskani-adayi-muharrem-ince/
+2023-03-20,Fatih Erbakan,ErbakanFatih,YRP,taking_sides,Erbakan announces YRP will not join the People's Alliance,"https://www.ntv.com.tr/turkiye/yeniden-refah-partisinden-ittifak-karari,NxmBUhkU5kewb0SG_LS0oQ"
+2023-03-22,Pervin Buldan,,HDP,taking_sides,HDP-led alliance decides not to field a candidate (implicit support for Kılıçdaroğlu),https://medyascope.tv/2023/03/22/emek-ve-ozgurluk-ittifaki-cumhurbaskani-adayi-cikarmayacak/
+2023-03-22,Mithat Sancar,,HDP,taking_sides,HDP-led alliance decides not to field a candidate (implicit support for Kılıçdaroğlu),https://medyascope.tv/2023/03/22/emek-ve-ozgurluk-ittifaki-cumhurbaskani-adayi-cikarmayacak/
+2023-03-24,Fatih Erbakan,ErbakanFatih,YRP,taking_sides,YRP reverses its decision and joins the People's Alliance,https://haber.sol.org.tr/haber/yeniden-refah-cumhur-ittifakina-katildi-369710
+2023-04-19,Kemal Kılıçdaroğlu,kilicdarogluk,CHP,visibility,"Publishes the widely viewed ""Alevi"" video",https://yetkinreport.com/?p=28197
+2023-05-11,Muharrem İnce,vekilince,Memleket,taking_sides,İnce withdraws from the presidential race three days before the vote,"https://www.ntv.com.tr/turkiye/muharrem-ince-cumhurbaskani-adayligindan-cekildi,NfOI73pMF0SLC-5cFh2VxA"
+2023-05-14,Recep Tayyip Erdoğan,RTErdogan,AKP,visibility,First round of the presidential election,"https://www.ntv.com.tr/turkiye/sinan-ogan-28-mayis-kararini-acikladi,Yi4DDkbyNEuVgpiiYNd22w"
+2023-05-14,Kemal Kılıçdaroğlu,kilicdarogluk,CHP,visibility,First round of the presidential election,"https://www.ntv.com.tr/turkiye/sinan-ogan-28-mayis-kararini-acikladi,Yi4DDkbyNEuVgpiiYNd22w"
+2023-05-14,Sinan Oğan,DrSinanOgan,ATA,visibility,First round of the presidential election (Oğan third with about 5%),"https://www.ntv.com.tr/turkiye/sinan-ogan-28-mayis-kararini-acikladi,Yi4DDkbyNEuVgpiiYNd22w"
+2023-05-22,Sinan Oğan,DrSinanOgan,ATA,taking_sides,Oğan endorses Erdoğan for the run-off,"https://www.ntv.com.tr/turkiye/sinan-ogan-28-mayis-kararini-acikladi,Yi4DDkbyNEuVgpiiYNd22w"
+2023-05-24,Ümit Özdağ,umitozdag,Zafer,taking_sides,Özdağ signs a protocol and endorses Kılıçdaroğlu for the run-off,https://www.evrensel.net/haber/490702/umit-ozdag-ve-kemal-kilicdaroglunun-imzaladigi-protokol-aciklandi
+2023-05-28,Recep Tayyip Erdoğan,RTErdogan,AKP,visibility,Run-off of the presidential election (no follower data for this day),https://medyascope.tv/2023/06/03/erdogan-yeni-kabineyi-acikladi/
+2023-05-28,Kemal Kılıçdaroğlu,kilicdarogluk,CHP,visibility,Run-off of the presidential election (no follower data for this day),https://medyascope.tv/2023/06/03/erdogan-yeni-kabineyi-acikladi/
+2023-06-03,Recep Tayyip Erdoğan,RTErdogan,AKP,visibility,Erdoğan takes the oath and announces the new cabinet,https://medyascope.tv/2023/06/03/erdogan-yeni-kabineyi-acikladi/
