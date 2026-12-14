@@ -2,111 +2,117 @@
 # Unfollow as a Political Signal: Follower Shocks in the 2023 Turkish Elections
 
 ## Project Overview
-In this project, I am investigating whether Twitter users react to political decisions by following or unfollowing politicians. Using the #Seçim2023 dataset, I track the follower counts of around 1,500 Turkish political accounts between July 2022 and June 2023. My goal is to find the days where an account suddenly gains or loses a large number of followers ("follower shocks") and to test whether these shocks are connected to real political events such as candidacy announcements, alliance crises and endorsements.
+In this project, I want to find out if Twitter users react to political decisions by following or unfollowing politicians. I use the #Seçim2023 dataset to follow the number of followers of about 1,500 Turkish political accounts from July 2022 to June 2023. My goal is to find the days when an account suddenly gains or loses many followers. I call these days "follower shocks". Then I want to test if these shocks are connected to real political events, for example candidacy announcements, problems inside alliances, or a politician saying which candidate they support.
 
-The idea came from a single example in the data. Between the two rounds of the 2023 presidential election, Sinan Oğan's account gained more than 380,000 followers. On 22 May 2023 he announced which candidate he would support in the run-off, and in the following day his account lost roughly 89,000 followers. I want to find out whether this is a one-time case or a general pattern.
+The idea for this project came from one example in the data. Between the two rounds of the 2023 presidential election, Sinan Oğan's account gained more than 380,000 followers. On 22 May 2023, he said which candidate he would support in the second round. On the next day, his account lost about 89,000 followers. I want to find out if this was a single case or if it is a general pattern.
 
-This README is also the presentation of the project. All findings, figures and conclusions will be added here as the project progresses.
+This README is also the presentation of the project. I will add all results, figures and conclusions here while I work on the project.
 
 ## Objectives
 
 ### Detecting Follower Shocks
-Building a method that flags unusual follower changes for each account, based on that account's own normal daily change.
+Creating a method that finds unusual follower changes for each account. The method compares each day with that account's own normal daily change.
 
 ### Connecting Shocks to Events
-Checking whether follower shocks happen on days with known political events, using an event calendar that I prepare before looking at the follower data.
+Checking if follower shocks happen on days with known political events. For this, I use an event calendar that I prepare before I look at the follower data.
 
 ### Explaining Shocks with Trends and Interactions
-Using city-level trending topics and retweet/reply networks to see what people were talking about on shock days and who was interacting with the politician before and after.
+Using trending topics in different cities to see what people were talking about on shock days. Using retweet/reply networks to see who interacted with the politician before and after the shock.
 
 ### Applying Hypothesis Testing
-Testing my claims with a clear H₀ / H₁ structure instead of relying only on interesting-looking graphs.
+Testing my ideas with a clear H₀ / H₁ structure, not only with graphs that look interesting.
 
 ## Motivation
 
 **Measuring Public Reaction**
 
-Polls are expensive and slow. If follower counts react quickly to political decisions, they can be used as a cheap, real-time signal of how the public responds to a politician.
+Polls are slow and expensive, so I wondered if a simple follow or unfollow could show us how people feel about a politician's decision.
 
 **A Different Angle on the Dataset**
 
-Most analyses of election data on Twitter focus on tweet volumes or bots. This project looks at follower changes over time, which is a less explored side of the #Seçim2023 dataset.
+Most Twitter election studies focus on tweet numbers or bots, but I was more curious about the follower numbers, which people talk about much less.
 
 **Real-Life Relevance**
 
-The 2023 elections, the 6 February earthquake and the changing alliances created a period full of sudden political events, which makes it a good setting to study public reactions.
+Between the elections, the earthquake and the alliances that kept changing, this period had so many surprising political moments that it felt like the right time to study this.
 
 ## Dataset
-All data comes from the **#Seçim2023** dataset (Najafi et al., 2024), combined with an event calendar that I build from public news sources. The files I use and the variables they include:
+All data comes from the **#Seçim2023** dataset (Najafi et al., 2024). I also use an event calendar that I made from public news sources. These are the files I use and the information in them:
 
-- **account_statistics (Jul 2022 – Jun 2023)**: Near-daily statistics of each tracked account
-  - *followers*, *friends* (accounts followed), *tweets*, *listed*, *favourites*
+- **account_statistics (Jul 2022 – Jun 2023)**: Statistics of each tracked account, collected almost every day
+  - *followers*, *friends* (accounts the user follows), *tweets*, *listed*, *favourites*
 - **TwitterAccountList.csv**: 1,588 political accounts
-  - *Full name*, *political party*, *role* (e.g. party leader, deputy chair)
-- **trends (12 cities + Turkey)**: Trending topics collected every ~15–20 minutes
+  - *Full name*, *political party*, *role* (for example party leader, deputy chair)
+- **trends (12 cities + Turkey)**: Trending topics, collected about every 15–20 minutes
   - *Trend name*, *tweet volume*, *collection time*
 - **tweetnet (Mar – Jun 2023)**: Interactions between users
-  - *Tweet type* (original, retweet, reply, quote), *referenced user*, *hashtags*, *mentions*
-- **events.csv (own)**: Political events with dates and source links
-  - *Date*, *politician*, *event type* ("taking sides" such as endorsements and alliance changes, or "visibility" such as candidacy announcements and election nights)
+  - *Tweet type* (original, retweet, reply, quote), *the user who was replied to or retweeted*, *hashtags*, *mentions*
+- **events.csv (my own file)**: Political events with dates and source links
+  - *Date*, *politician*, *event type* ("taking sides", such as supporting a candidate or changing alliance, or "visibility", such as candidacy announcements and election nights)
 
-The raw data is not stored in this repository because of its size (see *How to Reproduce*).
+The raw data is not in this repository because the files are too large (see *How to Reproduce*).
 
 ## Tools and Technologies
 
 - **Python**: For data processing and analysis
-- **Pandas**: For merging and cleaning the monthly files
+- **Pandas**: For combining and cleaning the monthly files
 - **SciPy**: For the hypothesis tests
 - **NetworkX**: For the retweet/reply networks
-- **Matplotlib/Seaborn**: For the visualizations
+- **Matplotlib/Seaborn**: For the graphs
 
 ## Analysis Plan
 
 ### Data Collection & Cleaning
-- Merge the monthly account statistics into a single table with one row per account and day.
-- Remove duplicate records and standardize party labels (some labels are inconsistent).
-- Document missing days. The data has no records for 28–30 April, 26–31 May (including the run-off on 28 May) and 10–15 June 2023.
-- Use the average daily change between two records, so that a gap of several days does not look like a single-day shock.
-- Take into account that the number of tracked accounts grows over time (934 accounts in July 2022, about 1,400 from November 2022, 1,714 in June 2023).
+- Combine the monthly account statistics into one table with one row for each account and each day.
+- Remove repeated records and make the party names consistent (some names are written in different ways).
+- Write down which days are missing. The data has no records for 28–30 April, 26–31 May (including the second round on 28 May) and 10–15 June 2023.
+- Use the average daily change between two records. This way, a gap of several days does not look like a one-day shock.
+- Keep in mind that the number of accounts in the data grows over time (934 accounts in July 2022, about 1,400 from November 2022, and 1,714 in June 2023).
 
 ### Data Exploration
-- Visualize follower trends of party leaders and presidential candidates.
-- Compare the size of daily follower changes across parties, adjusted for the number of accounts per party (AKP has 556 accounts while İYİ has only 56).
-- Look at how trending topics changed around major events.
+- Draw the follower trends of party leaders and presidential candidates.
+- Compare the size of daily follower changes between parties. The parties have very different numbers of accounts (AKP has 556 accounts but İYİ has only 56), so I will take this difference into account.
+- Look at how trending topics changed around important events.
 
 ### Shock Detection
-- For each account, calculate the typical daily follower change and how much it usually varies.
-- Flag days where the change is far outside this normal range as shocks (gain or loss).
+- For each account, find its normal daily follower change. This is the median of the previous 30 records.
+- Find how much this change usually goes up and down. For this, I use the median absolute deviation (MAD).
+- Turn each day's change into a robust z-score. This number shows how far a day is from the account's normal days. Days with |z| > 3.5 are shocks (a gain or a loss).
+- I use the median and not the mean, because a few extreme days could change what "normal" means.
 
 ### Hypothesis Testing
 - **H₀:** On days with a political decision, a politician's follower change is not different from their normal daily change.
 - **H₁:** On days with a political decision, a politician's follower change is lower than their normal daily change.
 
-The test will use a significance level of α = 0.05.
+The test will use a significance level of α = 0.05. This means I reject H₀ only if the p-value is smaller than 0.05.
 
-The event days come from `data/events.csv`, which I prepared from news sources before analyzing the follower numbers. It has 24 events between December 2022 and June 2023: 10 "taking sides" events (decisions such as endorsements, leaving or joining an alliance, withdrawing from the race) and 14 "visibility" events (candidacy announcements, election days, a court decision). Since Sinan Oğan's endorsement is the example that inspired the project, I will report the result both with and without this event.
+The event days come from `data/events.csv`. I prepared this file from news sources before I analyzed the follower numbers. It has 24 events between December 2022 and June 2023:
+- 10 "taking sides" events: decisions such as supporting a candidate, leaving or joining an alliance, or leaving the race.
+- 14 "visibility" events: candidacy announcements, election days and a court decision.
+
+Sinan Oğan's decision is the example that gave me the idea for this project. For this reason, I will report the result both with and without this event.
 
 ## Visualization
-- Line plots of follower counts with event days marked on the timeline.
-- Bar plots of the number of gain and loss shocks per party.
-- Heatmaps showing which politicians were trending in which cities on shock days.
-- Network graphs comparing who interacted with a politician before and after a shock.
+- Line plots of follower numbers with event days marked on the timeline.
+- Bar plots of the number of gain and loss shocks for each party.
+- Heatmaps that show which politicians were trending in which cities on shock days.
+- Network graphs that compare who interacted with a politician before and after a shock.
 
 ## Example Analysis
-- Analyze the follower change of Sinan Oğan before and after the 22 May 2023 endorsement.
-- Compare "taking sides" events (endorsements, alliance or party changes) with "visibility" events (candidacy announcements, election nights) to see which type causes stronger reactions.
-- Check whether politicians are trending more often on their shock days than on normal days.
+- Look at Sinan Oğan's follower change before and after he announced his support on 22 May 2023.
+- Compare "taking sides" events (supporting a candidate, changing party or alliance) with "visibility" events (candidacy announcements, election nights) to see which type causes stronger reactions.
+- Check if politicians are trending more often on their shock days than on normal days.
 - Compare how many shocks are gains and how many are losses.
-- Check whether politicians who changed parties or alliances lost followers on the day of the change.
-- Compare the follower changes of candidates after the first round (14 May 2023) and across the run-off period (25 May – 1 June 2023, since daily data for 26–31 May is missing).
+- Check if politicians who changed parties or alliances lost followers on the day of the change.
+- Compare the follower changes of candidates after the first round (14 May 2023) and during the second-round period (25 May – 1 June 2023, because daily data for 26–31 May is missing).
 
 ## Results
-*This section will be updated with figures and findings as the analysis is completed.*
+*I will update this section with figures and results when the analysis is finished.*
 
 ## Conclusion
 At the end of this project, I want to answer these questions:
-- Do political decisions cause measurable follower losses?
-- Do people react more strongly when a politician takes sides than when a politician simply becomes more visible?
+- Do political decisions cause follower losses that we can measure?
+- Do people react more strongly when a politician takes sides than when a politician just becomes more visible?
 - Can trending topics explain why a shock happened?
 - Are follower shocks mostly gains or losses?
 
@@ -115,12 +121,14 @@ At the end of this project, I want to answer these questions:
 ## How to Reproduce the Analysis & Project Structure
 
 **Project Structure:**
-* `src/01_build_account_stats.py`: Merges the monthly account statistics into one table and reports missing days.
-* `src/02_check_events.py`: Matches each event with the politician's account and checks whether follower data exists on the event day.
+* `src/01_build_account_stats.py`: Combines the monthly account statistics into one table and shows the missing days.
+* `src/02_check_events.py`: Finds the account of the politician in each event and checks if there is follower data on the event day.
+* `src/03_detect_shocks.py`: Calculates daily follower changes and finds follower shocks.
+* `src/04_test_hypothesis.py`: Runs the hypothesis test on the decision events.
 * `data/events.csv`: Political event calendar with dates, event types and source links.
-* `data/raw/`: Original #Seçim2023 files (not included in the repository).
-* `data/processed/`: Cleaned tables created by the scripts (not included in the repository).
-* `notebooks/`: Exploration notebooks.
+* `data/raw/`: Original #Seçim2023 files (not in the repository).
+* `data/processed/`: Cleaned tables made by the scripts (not in the repository).
+* `notebooks/`: Notebooks for exploring the data.
 * `figures/`: Figures used in this README.
 
 **Instructions:**
@@ -129,6 +137,8 @@ At the end of this project, I want to answer these questions:
 3. Put the `account_statistics_*.jsons.gz` files into `data/raw/profiles/`.
 4. Run `python src/01_build_account_stats.py`.
 5. Run `python src/02_check_events.py`.
+6. Run `python src/03_detect_shocks.py`.
+7. Run `python src/04_test_hypothesis.py`.
 
 ## References
 Najafi, A., Mugurtay, N., Zouzou, Y., Demirci, E., Demirkiran, S., Karadeniz, H. A., & Varol, O. (2024). First public dataset to study 2023 Turkish general election. *Scientific Reports*, 14, 8794. https://doi.org/10.1038/s41598-024-58006-w
