@@ -17,7 +17,7 @@ Creating a method that finds unusual follower changes for each account. The meth
 Checking if follower shocks happen on days with known political events. For this, I use an event calendar that I prepare before I look at the follower data.
 
 ### Explaining Shocks with Trends and Interactions
-Using trending topics in different cities to see what people were talking about on shock days. Using retweet/reply networks to see who interacted with the politician before and after the shock.
+Using the trending topics in Turkey to check whether a politician was trending on their shock days. Using retweet/reply networks to see who interacted with the politician before and after the shock.
 
 ### Applying Hypothesis Testing
 Testing my ideas with a clear H₀ / H₁ structure, not only with graphs that look interesting.
@@ -41,24 +41,20 @@ All data comes from the **#Seçim2023** dataset (Najafi et al., 2024). I also us
 
 - **account_statistics (Jul 2022 – Jun 2023)**: Statistics of each tracked account, collected almost every day
   - *followers*, *friends* (accounts the user follows), *tweets*, *listed*, *favourites*
-- **TwitterAccountList.csv**: 1,588 political accounts
-  - *Full name*, *political party*, *role* (for example party leader, deputy chair)
-- **trends (12 cities + Turkey)**: Trending topics, collected about every 15–20 minutes
+- **trends (Turkey, Jul 2022 – Jun 2023)**: The top trending topics in Turkey, collected about every 15–20 minutes
   - *Trend name*, *tweet volume*, *collection time*
-- **tweetnet (Mar – Jun 2023)**: Interactions between users
-  - *Tweet type* (original, retweet, reply, quote), *the user who was replied to or retweeted*, *hashtags*, *mentions*
 - **events.csv (my own file)**: Political events with dates and source links
   - *Date*, *politician*, *event type* ("taking sides", such as supporting a candidate or changing alliance, or "visibility", such as candidacy announcements and election nights)
 
-The raw data is not in this repository because the files are too large (see *How to Reproduce*).
+The #Seçim2023 files I use are in the `data/` folder. The dataset has a CC0 license, so it can be shared freely.
 
 ## Tools and Technologies
 
-- **Python**: For data processing and analysis
-- **Pandas**: For combining and cleaning the monthly files
-- **SciPy**: For the hypothesis tests
-- **NetworkX**: For the retweet/reply networks
-- **Matplotlib/Seaborn**: For the graphs
+- **Python**: Main language for the analysis
+- **Jupyter Notebook**: For running the analysis step by step
+- **Pandas & NumPy**: For combining, cleaning and transforming the monthly files
+- **SciPy**: For the hypothesis tests (t-test and Wilcoxon test)
+- **Matplotlib**: For the graphs
 
 ## Analysis Plan
 
@@ -88,16 +84,17 @@ The raw data is not in this repository because the files are too large (see *How
 
 The test will use a significance level of α = 0.05. This means I reject H₀ only if the p-value is smaller than 0.05.
 
-The event days come from `data/events.csv`. I prepared this file from news sources before I analyzed the follower numbers. It has 24 events between December 2022 and June 2023:
+The event days come from `events.csv`. I prepared this file from news sources before I analyzed the follower numbers. It has 24 events between December 2022 and June 2023:
 - 10 "taking sides" events: decisions such as supporting a candidate, leaving or joining an alliance, or leaving the race.
 - 14 "visibility" events: candidacy announcements, election days and a court decision.
 
 Sinan Oğan's decision is the example that gave me the idea for this project. For this reason, I will report the result both with and without this event.
 
 ## Visualization
-- Line plots of follower numbers with event days marked on the timeline.
-- Bar plots of the number of gain and loss shocks for each party.
-- Heatmaps that show which politicians were trending in which cities on shock days.
+- Line plot of follower numbers with event days marked on the timeline.
+- Dot plot of the percentile of each event, grouped by event type.
+- Bar plot of gain and loss shocks for each month.
+- Bar plot that compares how often politicians were trending on shock days and on normal days.
 - Network graphs that compare who interacted with a politician before and after a shock.
 
 ## Example Analysis
@@ -108,66 +105,48 @@ Sinan Oğan's decision is the example that gave me the idea for this project. Fo
 - Check if politicians who changed parties or alliances lost followers on the day of the change.
 - Compare the follower changes of candidates after the first round (14 May 2023) and during the second-round period (25 May – 1 June 2023, because daily data for 26–31 May is missing).
 
-## Results
-
-### The example that started the project
+## Key Results
 
 ![Sinan Oğan's followers in May and June 2023](figures/ogan_followers.png)
 
-After the first round, Sinan Oğan's account grew very fast. After he announced his support for Erdoğan on 22 May, it lost about 89,000 followers in one day. This is the only clear "unfollow reaction" in my event list.
-
-### Hypothesis test
-
-For each event, I compared the follower change around the event day with the same change on each of the 60 days before. The result is a percentile: 0 means it was the worst day of those 60 days, 1 means it was the best day. If H₀ is true, the average percentile should be about 0.5.
+After he announced his support for Erdoğan on 22 May 2023, Sinan Oğan's account lost about 89,000 followers in one day. However, this is the only clear "unfollow reaction" in my event list.
 
 ![Follower change on event days](figures/event_percentiles.png)
 
-| Decision events | n | Mean percentile | t | p-value | Decision |
-|---|---|---|---|---|---|
-| All | 7 | 0.743 | 1.81 | 0.940 | Fail to reject H₀ |
-| Without Oğan | 6 | 0.867 | 5.97 | 0.999 | Fail to reject H₀ |
+| Decision events | n | Mean percentile | p-value | Decision |
+|---|---|---|---|---|
+| All | 7 | 0.743 | 0.940 | Fail to reject H₀ |
+| Without Oğan | 6 | 0.867 | 0.999 | Fail to reject H₀ |
 
-The p-value is much larger than 0.05, so **I fail to reject H₀**. The Wilcoxon test gives the same result (p = 0.92).
+- **I fail to reject H₀.** In 6 of the 7 decision events, the politician actually *gained* more followers than on a normal day.
+- Decision days and visibility days look very similar, so a political decision seems to bring attention and new followers more than unfollows.
+- In the whole dataset, 82% of the 3,378 follower shocks are gains and only 18% are losses.
+- On days with a sudden follower gain, the politician was trending in Turkey about 7 times more often than on normal days (30.0% vs 4.1% for accounts that trended at least once). So the shocks match real public attention.
 
-The data even points in the opposite direction: in 6 of the 7 decision events, the politician *gained* more followers than on a normal day. Only Oğan's decision fell to the bottom (percentile 0.0). Visibility events had a similar average (0.800, n = 11), so decision days and visibility days look alike. A possible explanation is that a political decision brings a lot of attention, and the new followers who come with this attention are more than the people who unfollow.
-
-**Limitations:**
-- The dataset only has the total number of followers. I cannot see how many people followed and how many unfollowed on the same day, so a real unfollow reaction can be hidden by new followers.
-- Only 7 decision events could be used, which is a small sample. Fatih Erbakan's two events could not be used because his account does not have enough follower data in the 60 days before them.
-- I chose this hypothesis before looking at the results, so I do not change it now. The opposite direction (decision days bring more followers) is only an observation, and it would need a new test with new events.
+The full methodology, all results and the limitations are in the **[Final Report](final_report.md)**.
 
 ## Conclusion
-At the end of this project, I want to answer these questions:
-- Do political decisions cause follower losses that we can measure?
-- Do people react more strongly when a politician takes sides than when a politician just becomes more visible?
-- Can trending topics explain why a shock happened?
-- Are follower shocks mostly gains or losses?
+- **Do political decisions cause follower losses that we can measure?** Mostly no. Only Sinan Oğan's support for Erdoğan caused a clear loss. In 6 of the 7 decision events, the politician gained followers.
+- **Do people react more strongly when a politician takes sides than when a politician just becomes more visible?** No. Both types of events bring more followers than a normal day, and they look very similar.
+- **Can trending topics explain why a shock happened?** Partly. Politicians trend much more often on their shock days, so many shocks come from moments of high public attention.
+- **Are follower shocks mostly gains or losses?** Mostly gains (82%). Sudden losses are rare.
 
 ---
 
 ## How to Reproduce the Analysis & Project Structure
 
 **Project Structure:**
-* `src/01_build_account_stats.py`: Combines the monthly account statistics into one table and shows the missing days.
-* `src/02_check_events.py`: Finds the account of the politician in each event and checks if there is follower data on the event day.
-* `src/03_detect_shocks.py`: Calculates daily follower changes and finds follower shocks.
-* `src/04_test_hypothesis.py`: Runs the hypothesis test on the decision events.
-* `src/05_make_figures.py`: Draws the figures used in this README.
-* `data/events.csv`: Political event calendar with dates, event types and source links.
-* `data/raw/`: Original #Seçim2023 files (not in the repository).
-* `data/processed/`: Cleaned tables made by the scripts (not in the repository).
-* `notebooks/`: Notebooks for exploring the data.
+* `final_report.md`: The final report with the methodology, results, discussion and limitations.
+* `analysis.ipynb`: The main Jupyter Notebook with all the steps: data cleaning, event matching, shock detection, hypothesis testing and visualizations.
+* `events.csv`: My political event calendar with dates, event types and source links.
 * `figures/`: Figures used in this README.
+* `requirements.txt`: The Python libraries needed to run the code.
+* `data/`: The #Seçim2023 files used in the analysis: monthly account statistics and Turkey-wide trends.
 
 **Instructions:**
 1. Clone the repository.
-2. Download the #Seçim2023 dataset from Harvard Dataverse.
-3. Put the `account_statistics_*.jsons.gz` files into `data/raw/profiles/`.
-4. Run `python src/01_build_account_stats.py`.
-5. Run `python src/02_check_events.py`.
-6. Run `python src/03_detect_shocks.py`.
-7. Run `python src/04_test_hypothesis.py`.
-8. Run `python src/05_make_figures.py`.
+2. Install the libraries: `pip install -r requirements.txt`
+3. Open Jupyter Notebook and run `analysis.ipynb` from top to bottom.
 
 ## References
 Najafi, A., Mugurtay, N., Zouzou, Y., Demirci, E., Demirkiran, S., Karadeniz, H. A., & Varol, O. (2024). First public dataset to study 2023 Turkish general election. *Scientific Reports*, 14, 8794. https://doi.org/10.1038/s41598-024-58006-w
